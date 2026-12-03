@@ -34,6 +34,9 @@ shift 4
 QUICHE_ZIG_DRIVER=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 export QUICHE_ZIG QUICHE_ZIG_TARGET QUICHE_ZIG_DRIVER
 
+mkdir -p "$cargo_target"
+# Build scripts run from other directories, so the wrappers need an absolute path.
+cargo_target=$(cd "$cargo_target" && pwd)
 toolchain="$cargo_target/toolchain"
 mkdir -p "$toolchain"
 for mode in cc c++; do
