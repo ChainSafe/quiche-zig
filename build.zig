@@ -13,7 +13,7 @@ pub fn build(b: *std.Build) void {
     patch.addFileArg(b.path("patches/stream-capacity-error.patch"));
     patch.addFileArg(b.path("patches/transport-params-layout.patch"));
 
-    const release = optimize != .Debug;
+    const release = optimize != .debug;
     const profile_dir = if (release) "release" else "debug";
     const rust_triple = rustTarget(b, target.result);
 
